@@ -52,7 +52,7 @@ export default function RegisterPage() {
         className="w-full max-w-md"
       >
         <div className="text-center mb-10">
-          <h1 className="text-4xl font-extrabold text-primary tracking-tight">Lumina</h1>
+          <Link href="/" className="text-4xl font-extrabold text-primary tracking-tight">Lumina</Link>
           <p className="text-zinc-500 mt-2">Create your account to start writing</p>
         </div>
 

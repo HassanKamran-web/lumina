@@ -157,7 +157,7 @@ export default function Home() {
                   <button
                     type="button"
                     onClick={() => open()}
-                    className="flex items-center w-full lg:w-fit md:w-fit justify-center gap-2 flex-1 md:w-max bg-zinc-800 border border-zinc-700 text-zinc-400 px-5 py-3 rounded-xl hover:border-primary/50 transition-all cursor-pointer whitespace-nowrap"
+                    className="flex items-center w-full lg:w-fit justify-center gap-2 flex-1 md:w-max bg-zinc-800 border border-zinc-700 text-zinc-400 px-5 py-3 rounded-xl hover:border-primary/50 transition-all cursor-pointer whitespace-nowrap"
                   >
                     <ImagePlus size={18} />
                     <span className="text-xs md:text-sm">{imageUrl ? "Image Attached ✅" : "Add Image"}</span>
