@@ -93,7 +93,7 @@ export default function FeedPage() {
                 <Link href={`/post/${post.id}`} className="block">
                   <article className="group bg-zinc-900/30 border border-zinc-800/50 rounded-3xl overflow-hidden hover:border-zinc-700 transition-all flex flex-col h-fit">
 
-                    {/* Image Section - Pinterest mein images ki height auto honi chahiye */}
+                    {/* Image Section*/}
                     {post.image && (
                       <div className="relative w-full overflow-hidden">
                         <img
@@ -123,7 +123,7 @@ export default function FeedPage() {
                         {post.title}
                       </h3>
 
-                      {/* line-clamp-3 hataya taaki text jitna lamba ho card utna expand kare */}
+                      
                       <p className="text-zinc-400 text-sm mb-6 leading-relaxed">
                         {post.content}
                       </p>

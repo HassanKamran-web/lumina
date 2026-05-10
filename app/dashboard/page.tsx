@@ -29,7 +29,7 @@ export default function Home() {
       const res = await fetch("/api/generate");
       const data = await res.json();
       if (Array.isArray(data)) setPosts(data);
-      if(!res.ok) {
+      if (!res.ok) {
         const errorData = await res.json();
         throw new Error(errorData.error || "Something went wrong");
       }
@@ -58,7 +58,7 @@ export default function Home() {
         }),
       });
       const newPost = await res.json();
-     
+
       if (!res.ok) {
         const errorData = await res.json();
         throw new Error(errorData.error || "Failed to generate blog, try again!");
@@ -89,9 +89,9 @@ export default function Home() {
       iconColor: '#ef4444',
       showCancelButton: true,
       confirmButtonColor: '#ef4444',
-      cancelButtonColor: '#27272a', 
+      cancelButtonColor: '#27272a',
       confirmButtonText: 'Yes, delete it!',
-      background: '#09090b',         
+      background: '#09090b',
       color: '#fff'
     });
     if (!result.isConfirmed) return;
@@ -129,13 +129,12 @@ export default function Home() {
             Lumina AI
           </h1>
           <p className="text-zinc-400 text-sm md:text-lg px-4">
-            Generate professional blogs in seconds using AI & MySQL.
+            Generate professional blogs in seconds using AI.
           </p>
         </div>
 
-        <div className="space-y-4"> {/* Sab kuch wrap karne ke liye naya div */}
+        <div className="space-y-4">
 
-          {/* MAIN INPUT BAR */}
           <div className="bg-zinc-900/50 p-2 rounded-2xl border border-zinc-800 flex flex-col md:flex-row gap-2 shadow-lg items-center">
             <input
               type="text"
@@ -151,6 +150,33 @@ export default function Home() {
                 uploadPreset="lumina_preset"
                 onSuccess={(result: any) => {
                   setImageUrl(result.info.secure_url);
+                }}
+                // Yahan se customization shuru hoti hai
+                options={{
+                  styles: {
+                    palette: {
+                      window: "#18181b",        
+                      sourceBg: "#18181b",      
+                      windowBorder: "#27272a",  
+                      tabIcon: "#ffffff",       
+                      inactiveTabIcon: "#a1a1aa", 
+                      menuIcons: "#ffffff",
+                      link: "#00b4d8",          
+                      action: "#3f3f46",       
+                      inProgress: "#00b4d8",    
+                      complete: "#22c55e",      
+                      error: "#ef4444",         
+                      textDark: "#ffffff",      
+                      textLight: "#ffffff"      
+                    },
+                    fonts: {
+                      default: null,
+                      "'Poppins', sans-serif": {
+                        url: "https://fonts.googleapis.com/css?family=Poppins",
+                        active: true
+                      }
+                    }
+                  }
                 }}
               >
                 {({ open }) => (
@@ -176,7 +202,7 @@ export default function Home() {
             </div>
           </div>
 
-          {/* IMAGE PREVIEW (Ye ab bar ke bahar neeche aayega) */}
+          {/* IMAGE PREVIEW */}
           {imageUrl && (
             <div className="flex animate-in fade-in slide-in-from-top-2">
               <div className="relative w-32 h-20 md:w-40 md:h-24 rounded-xl overflow-hidden border-2 border-primary/20 shadow-xl group">
