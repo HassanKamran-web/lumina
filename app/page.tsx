@@ -46,24 +46,48 @@ export default function Page() {
   return (
     <div className="min-h-screen bg-dark-bg text-white">
       {/* Navbar */}
-      <nav className="p-6 border-b border-zinc-800 flex justify-between items-center">
-        <div className='flex items-center gap-1'>
-          <div className="h-14 w-14 rounded-lg  flex items-center justify-center font-bold text-white">
-            <img className='h-full w-full cursor-pointer object-cover' src="/icon.png" alt="Lumina Logo" />
-          </div>
-          <span className='text-2xl font-bold hidden lg:block'>Lumina</span>
-        </div>
-        <div className="space-x-3 flex items-center justify-center">
-          <Link href={'/feed'} className="hover:text-primary transition">Explore</Link>
-          {
-            session ? (
-              <Link href={'/dashboard'} className="hover:text-primary transition flex items-center justify-center gap-2"><LayoutDashboardIcon size={18} /> Dashboard</Link>
-            ) : (
-              <Link href={'/register'} className="bg-primary hover:bg-primary/80 transition-all ease-in duration-300 px-5 py-2 rounded-lg font-semibold text-white">Get Started</Link>
-            )
-          }
-        </div>
-      </nav>
+      <nav className="border-b border-zinc-900 bg-zinc-950/40 backdrop-blur-md sticky top-0 z-50">
+  <div className="max-w-7xl mx-auto px-6 h-20 flex justify-between items-center">
+    
+    {/* Logo Block */}
+    <div className="flex items-center gap-3 group cursor-pointer">
+      <div className="h-10 w-10 rounded-xl overflow-hidden bg-zinc-900 border border-zinc-800/80 p-1 flex items-center justify-center transition-transform group-hover:scale-102 duration-300">
+        <img className="h-full w-full object-cover" src="/icon.png" alt="Lumina Logo" />
+      </div>
+      <span className="text-xl font-black bg-linear-to-b from-white to-zinc-400 bg-clip-text text-transparent tracking-tight">
+        Lumina
+      </span>
+    </div>
+
+    {/* Navigation Actions */}
+    <div className="flex items-center gap-6">
+      <Link 
+        href="/feed" 
+        className="text-sm font-medium text-zinc-400 hover:text-zinc-200 transition-colors tracking-wide"
+      >
+        Explore
+      </Link>
+      
+      {session ? (
+        <Link 
+          href="/dashboard" 
+          className="inline-flex items-center gap-2 text-sm font-medium text-zinc-400 hover:text-primary transition-colors tracking-wide"
+        >
+          <LayoutDashboardIcon size={16} /> 
+          <span>Dashboard</span>
+        </Link>
+      ) : (
+        <Link 
+          href="/register" 
+          className="bg-primary hover:bg-primary/90 text-black px-5 py-2 rounded-xl text-xs font-bold transition-all active:scale-[0.97] tracking-wide shadow-lg shadow-primary/5"
+        >
+          Get Started
+        </Link>
+      )}
+    </div>
+
+  </div>
+</nav>
 
       {/* Hero Section */}
       <header className="py-20 px-6 text-center space-y-6">
